@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercadoVivo — Comerciante del Mercado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR (30% Verde Hoja) -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-icon">🏪</span>
+      <div>
+        <h1>MercadoVivo • Panel Comerciante</h1>
+        <span class="subtitle">Aviso de Agotado en 1 Toque (Ley de Fitts)</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button id="btn-ficha-ihc" class="btn-outline">📘 Ficha Técnica IHC</button>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN ENTRE VISTAS -->
+  <nav class="role-switcher" aria-label="Navegación entre perfiles">
+    <a href="index.html" class="role-btn">📱 1. Cliente Móvil</a>
+    <a href="puesto.html" class="role-btn">🍲 2. Dueño de Puesto</a>
+    <a href="comerciante.html" class="role-btn active">🏪 3. Comerciante Mercado</a>
+  </nav>
+
+  <!-- ALERTA EN TIEMPO REAL -->
+  <div id="live-alert-banner" class="alert-banner hidden" role="alert">
+    <span id="alert-text"></span>
+    <button id="close-alert" aria-label="Cerrar alerta">✕</button>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL (60% Crema) -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2>Control Rápido de Inventario y Reclamos</h2>
+        <p>Toca una sola vez el botón naranja para avisar al instante a todos los clientes móviles.</p>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <!-- Control de Stock 1 Toque -->
+      <div class="card">
+        <h3>⚡ Marcar Agotado con 1 Toque</h3>
+        <p style="font-size:0.9rem; color:#526358; margin-bottom:1rem;">
+          Al presionar, el producto se bloquea automáticamente en la vista del cliente.
+        </p>
+        <div id="merchant-stock-list" class="merchant-grid"></div>
+      </div>
+
+      <!-- Bandeja de Reclamos Dirigidos -->
+      <div class="card">
+        <h3>📩 Reclamos Dirigidos Recibidos</h3>
+        <div id="merchant-claims-inbox" class="inbox-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL FICHA IHC -->
+  <div id="modal-ihc" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📘 Criterios IHC — Comerciante</h3>
+        <button id="close-modal" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Ley de Fitts:</strong> Botones táctiles grandes (mínimo 52px de alto) y alto contraste naranja (10%) para operarse rápido con una mano en pleno mercado.</li>
+          <li><strong>Visibilidad del Estado del Sistema (Nielsen #1):</strong> Retroalimentación inmediata y sincronización instantánea hacia el cliente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

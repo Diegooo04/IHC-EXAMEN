@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercadoVivo — Dueño de Puesto de Comida</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR (30% Verde Hoja) -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-icon">🍲</span>
+      <div>
+        <h1>MercadoVivo • Puestos de Comida</h1>
+        <span class="subtitle">Control de Calidad, Peso Real y Reclamo Dirigido</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button id="btn-ficha-ihc" class="btn-outline">📘 Ficha Técnica IHC</button>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN ENTRE VISTAS -->
+  <nav class="role-switcher" aria-label="Navegación entre perfiles">
+    <a href="index.html" class="role-btn">📱 1. Cliente Móvil</a>
+    <a href="puesto.html" class="role-btn active">🍲 2. Dueño de Puesto</a>
+    <a href="comerciante.html" class="role-btn">🏪 3. Comerciante Mercado</a>
+  </nav>
+
+  <!-- ALERTA EN TIEMPO REAL -->
+  <div id="live-alert-banner" class="alert-banner hidden" role="alert">
+    <span id="alert-text"></span>
+    <button id="close-alert" aria-label="Cerrar alerta">✕</button>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL (60% Crema) -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2>Verificación de Insumos y Reclamo Dirigido</h2>
+        <p>Revisa la foto real del día y peso certificado antes de aceptar tus insumos.</p>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <!-- Lotes con foto real y peso -->
+      <div class="card">
+        <h3>📸 Lotes del Día (Foto Real y Balanza)</h3>
+        <div id="batches-list" class="batches-container"></div>
+      </div>
+
+      <!-- Formulario de Reclamo Dirigido -->
+      <div class="card">
+        <h3>⚠️ Enviar Reclamo Dirigido al Puesto</h3>
+        <form id="claim-form" class="form-stack">
+          <label>
+            Puesto Proveedor Destino:
+            <select id="claim-stall" required>
+              <option value="Puesto 12 - Don José">Puesto 12 - Don José</option>
+              <option value="Puesto 05 - Huerta Verde">Puesto 05 - Huerta Verde</option>
+              <option value="Puesto 19 - Mar y Tierra">Puesto 19 - Mar y Tierra</option>
+            </select>
+          </label>
+
+          <label>
+            Producto / Lote afectado:
+            <input type="text" id="claim-product" placeholder="Ej. Papa Amarilla (Saco 10 kg)" required>
+          </label>
+
+          <label>
+            Motivo del Reclamo:
+            <select id="claim-reason" required>
+              <option value="Peso menor al facturado en balanza">Peso menor al facturado en balanza</option>
+              <option value="Calidad no coincide con la foto real">Calidad no coincide con la foto real</option>
+              <option value="Producto golpeado o en mal estado">Producto golpeado o en mal estado</option>
+            </select>
+          </label>
+
+          <label>
+            Evidencia (Peso medido vs. pagado):
+            <textarea id="claim-notes" rows="3" placeholder="Ej. Balanza digital marca 8.5 kg en vez de 10 kg." required></textarea>
+          </label>
+
+          <button type="submit" class="btn-cta">Enviar Reclamo Dirigido</button>
+        </form>
+
+        <div class="claims-history">
+          <h4>Historial de Reclamos Enviados</h4>
+          <div id="claims-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL FICHA IHC -->
+  <div id="modal-ihc" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📘 Criterios IHC — Dueño de Puesto</h3>
+        <button id="close-modal" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Prevención de Errores y Confianza:</strong> Fotos reales con sello horario y peso verificado en balanza evitan devoluciones tardías.</li>
+          <li><strong>Reclamo Dirigido:</strong> Enruta el problema directamente al puesto responsable sin intermediarios, reduciendo la carga cognitiva.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MercadoVivo — Cliente Móvil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR (30% Verde Hoja) -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-icon">🌿</span>
+      <div>
+        <h1>MercadoVivo</h1>
+        <span class="subtitle">Plataforma IHC • Regla 60-30-10</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="btn-ficha-ihc" class="btn-outline">📘 Ficha Técnica IHC</button>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN ENTRE VISTAS -->
+  <nav class="role-switcher" aria-label="Navegación entre perfiles">
+    <a href="index.html" class="role-btn active">📱 1. Cliente Móvil</a>
+    <a href="puesto.html" class="role-btn">🍲 2. Dueño de Puesto</a>
+    <a href="comerciante.html" class="role-btn">🏪 3. Comerciante Mercado</a>
+  </nav>
+
+  <!-- BANNER DE ALERTA EN TIEMPO REAL -->
+  <div id="live-alert-banner" class="alert-banner hidden" role="alert">
+    <span id="alert-text"></span>
+    <button id="close-alert" aria-label="Cerrar alerta">✕</button>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL (60% Crema) -->
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h2>Compra Fresca por Temporada y Puesto</h2>
+        <p>Diseño Mobile-First con estado de stock sincronizado al instante.</p>
+      </div>
+      <div class="cart-badge" id="cart-counter">🛒 Canasta: 0</div>
+    </div>
+
+    <!-- Filtros de Temporada y Puestos -->
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label for="filter-season">Temporada:</label>
+        <select id="filter-season">
+          <option value="todas">Todas las temporadas</option>
+          <option value="verano">☀️ Verano</option>
+          <option value="invierno">❄️ Invierno</option>
+          <option value="todo_anio">🌱 Todo el año</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-stall">Puesto del Mercado:</label>
+        <select id="filter-stall">
+          <option value="todos">Todos los puestos</option>
+          <option value="Puesto 12 - Don José">Puesto 12 - Don José</option>
+          <option value="Puesto 05 - Huerta Verde">Puesto 05 - Huerta Verde</option>
+          <option value="Puesto 19 - Mar y Tierra">Puesto 19 - Mar y Tierra</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Catálogo de Productos -->
+    <div id="customer-products-grid" class="products-grid"></div>
+
+    <!-- Resumen de Canasta -->
+    <div class="cart-panel">
+      <h3>Tu Pedido Actual</h3>
+      <ul id="cart-items-list" class="cart-list">
+        <li class="empty-msg">Aún no agregas productos a tu canasta.</li>
+      </ul>
+      <div class="cart-footer">
+        <strong>Total: S/ <span id="cart-total">0.00</span></strong>
+        <button id="btn-checkout" class="btn-cta">Confirmar Pedido Móvil</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL FICHA TÉCNICA IHC -->
+  <div id="modal-ihc" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📘 Criterios IHC — Cliente Móvil</h3>
+        <button id="close-modal" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul>
+          <li><strong>Regla de Color 60-30-10:</strong> 60% Crema (<code>#FAF6EE</code>) reduce la fatiga visual; 30% Verde Hoja (<code>#2E6F40</code>) estructura la interfaz y transmite frescura; 10% Naranja (<code>#F97316</code>) guía la atención a los botones de acción y alertas.</li>
+          <li><strong>Visibilidad del Estado del Sistema (Nielsen #1):</strong> Si un comerciante marca un producto como agotado, el catálogo móvil se bloquea de inmediato y muestra una alerta visible.</li>
+          <li><strong>Reconocimiento antes que Recuerdo:</strong> Filtros directos por temporada y puesto evitan búsquedas complejas desde el celular.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
